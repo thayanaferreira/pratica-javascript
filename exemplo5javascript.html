@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="Description" content="Enter your description here" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Exercicio 5 javascript</title>
+</head>
+
+<body>
+    <div class="container-sm">
+        <div class="alert- alert-warning" role="alert">
+            <h2>Uso dos métodos (Push, pop, sort, lasInfexof e Indexof)</h2>
+            <script>
+                var vetor1 = [];
+                vetor1.push("JOSE");
+                vetor1.push("MARIA");
+                vetor1.push("JOAO");
+                vetor1.push("MATEUS");
+                vetor1.push("PEDRO");
+                vetor1.push("LUCAS");
+                vetor1.push("DAVI");
+                document.write(vetor1);
+                document.write("<br>");
+                document.write("<br>");
+                document.write("<h3>Usando o método para retirar o último elemento da lista</h3>");
+                vetor1.pop();
+                vetor1.pop();
+                vetor1.pop();
+                document.write(vetor1);
+                document.write('<br>');
+                document.write("<br>");
+                document.write("<h3>Usando o método indexOf para descobrir a partir do elemento do vetor os seus índices.</h3>");
+
+                var indice = vetor1.indexOf("JOÃO");
+
+                document.write("O índice do elemento do vetor JOÃO é: " + indice);
+
+                vetor1.push("DAVI");
+                vetor1.push("JOÃO");
+                vetor1.push("DAVI");
+                vetor1.push("DAVI");
+                vetor1.push("DAVI");
+
+                var ultimoIndice = vetor1.lastIndexOf("DAVI");
+                document.write("O último índice do elemento do vetor DAVI é: " + ultimoIndice);
+
+                document.write("<br>");
+                document.write("<br>");
+                document.write("<br>");
+                document.write("<br>");
+
+                document.write("<h3> Usando o método sort para ordenar o vetor 1</h3>");
+                document.write(vetor1.sort());
+
+            </script>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+
+</html>

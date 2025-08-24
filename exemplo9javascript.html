@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>Exemplo 9 javascript</title>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container-sm">
+        <h1>Consumindo API REST Com Aximos</h1>
+        <h2>Exemplo de Dados de Paises</h2>
+        <div id="country-details">
+
+        </div>
+        
+    </div>
+    <script>
+        // URL da API REST Countries para obter detalhes de um país
+        const apiUrl = 'https://restcountries.com/v3.1/name/united';
+
+        // Fazendo uma solicitação GET usando Axios
+        axios.get(apiUrl)
+            .then(function (response) {
+                const country = response.data[1];
+                const countryDetails = document.getElementById('country-details');
+
+                // Exibindo informações do país na página
+                countryDetails.innerHTML = `
+                    <h2>${country.name.common}</h2>
+                    <p>Capital: ${country.capital}</p>
+                    <p>População: ${country.population}</p>
+                    <p>Região: ${country.region}</p>
+                    <p>Sub-Região: ${country.subregion}</p>
+                    <p>Idioma Oficial: ${Object.values(country.languages).join(', ')}</p>
+                    <p>Moeda: ${Object.values(country.currencies).join(', ')}</p>
+                    <img src="${country.flags.png}" alt="${country.name.common} Flag">
+                `;
+            })
+            .catch(function (error) {
+                console.error('Erro na solicitação:', error);
+            });
+    </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>
